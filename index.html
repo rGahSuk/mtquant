@@ -1,242 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a18">
-  <meta name="description" content="MT Quant. The expedition begins soon.">
-  <title>MT Quant — The expedition begins soon.</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #171a18;
-      --foreground: #f0eee7;
-      --subtle: #a0a59b;
-      --muted: #bec7b7;
-      --line: rgba(242,238,229,.18);
-      --glow: rgba(137,154,133,.11);
-      --hover: #d7decf;
-      --text-shadow: rgba(0,0,0,.07);
-    }
-    *,*::before,*::after { box-sizing: border-box; }
-    html { min-height: 100%; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--foreground); -webkit-font-smoothing: antialiased; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; transition: background-color .55s ease, color .55s ease; }
-    body[data-theme="light"] {
-      color-scheme: light;
-      --bg: #edece6;
-      --foreground: #242b27;
-      --subtle: #6b766d;
-      --muted: #697b6c;
-      --line: rgba(36,43,39,.17);
-      --glow: rgba(153,169,145,.16);
-      --hover: #647866;
-      --text-shadow: rgba(255,255,255,.18);
-    }
-    button { font: inherit; }
-    button:focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; }
-    ::selection { background: #9aaa96; color: #171a18; }
-    .page {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      min-height: 100svh;
-      overflow: hidden;
-    }
-    .ambient {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 1;
-      background: radial-gradient(ellipse 53rem 46rem at var(--pointer-x, 54%) var(--pointer-y, 53%), var(--glow), transparent 72%);
-      transition: opacity .5s ease;
-    }
-    .page::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E") repeat;
-      opacity: .17;
-      mix-blend-mode: soft-light;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: clamp(30px, 4vw, 66px) clamp(30px, 6.4vw, 112px);
-      width: 100%;
-    }
-    .brand {
-      display: inline-flex;
-      gap: .39em;
-      align-items: baseline;
-      text-decoration: none;
-      color: var(--foreground);
-      font-size: 20px;
-      font-weight: 620;
-      letter-spacing: -.065em;
-      line-height: 1;
-      transition: opacity .25s ease;
-    }
-    .brand:hover { opacity: .65; }
-    .brand span:last-child { font-weight: 370; letter-spacing: -.055em; }
-    .theme-switch {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--foreground);
-      background: transparent;
-      cursor: pointer;
-      transition: background .28s, border-color .28s, transform .4s cubic-bezier(.16,1,.3,1);
-    }
-    .theme-switch:hover { transform: rotate(-28deg); background: var(--glow); border-color: var(--subtle); }
-    .theme-switch svg { width: 18px; height: 18px; display: block; }
-    .theme-switch .disc-fill { fill: currentColor; transition: transform .45s ease; transform-origin: center; }
-    body[data-theme="light"] .theme-switch .disc-fill { transform: rotate(180deg); }
-    .center {
-      flex: 1;
-      width: 100%;
-      min-height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 30px 56px;
-    }
-    .hero {
-      position: relative;
-      max-width: 1160px;
-      width: 100%;
-      text-align: center;
-      transform: translate3d(var(--shift-x,0px),var(--shift-y,0px),0);
-      transition: transform .85s cubic-bezier(.21,.68,.25,1);
-    }
-    h1 {
-      margin: 0;
-      font-weight: 390;
-      font-size: clamp(64px, 8.35vw, 135px);
-      letter-spacing: -.082em;
-      line-height: 1.115;
-      text-wrap: balance;
-      text-shadow: 0 2px 30px var(--text-shadow);
-    }
-    h1 .line { display: block; }
-    h1 .expedition {
-      position: relative;
-      display: inline-block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.055em;
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -.082em;
-      color: var(--muted);
-      padding-right: .08em;
-      transition: color .5s ease;
-    }
-    h1 .expedition::after {
-      content: "";
-      position: absolute;
-      height: 1px;
-      left: 5%; right: 1%; bottom: .11em;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
-      opacity: .65;
-      transition: transform .85s cubic-bezier(.22,1,.36,1);
-    }
-    .hero:hover .expedition { color: var(--hover); }
-    .hero:hover .expedition::after { transform: scaleX(1); }
-    .line:first-child { animation: rise .95s cubic-bezier(.19,1,.22,1) both; }
-    .line:last-child { animation: rise 1.15s .13s cubic-bezier(.19,1,.22,1) both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
-    .footer {
-      padding: 20px clamp(30px, 6.4vw, 112px) clamp(30px, 4vw, 58px);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--subtle);
-    }
-    @media (max-width: 700px) {
-      .header { padding: 29px 27px; }
-      .brand { font-size: 19px; }
-      .theme-switch { width: 37px; height: 37px; }
-      .center { min-height: 360px; padding: 28px 22px 42px; }
-      h1 { font-size: clamp(48px, 11.25vw, 77px); line-height: 1.17; letter-spacing: -.073em; }
-      h1 .expedition { letter-spacing: -.085em; }
-      .footer { padding: 18px 27px 31px; font-size: 9px; }
-    }
-    @media (max-width: 390px) { h1 { font-size: 11vw; } }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeefe9">
+<meta name="description" content="MT Quant. The expedition begins soon.">
+<title>MT Quant — The expedition begins soon.</title>
+<style>
+:root{--paper:#eeefe9;--ink:#202621;--soft:#656f65;--green:#345d40;--line:#cbd0c6;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--pad:clamp(24px,5vw,82px)}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit}::selection{background:#345d40;color:white}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+.shell{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--pad);max-width:1920px;margin:auto}
+header{height:106px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:25px;letter-spacing:-1.8px;font-weight:700;white-space:nowrap}.brand svg{width:32px;height:29px;overflow:visible}.brand span{font-weight:400}.status{display:flex;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:.025em;color:var(--soft);white-space:nowrap}.status i{width:7px;height:7px;background:var(--green);display:inline-block;border-radius:50%;box-shadow:0 0 0 4px #345d4013}
+main{flex:1;display:grid;grid-template-columns:1.04fr 1fr;align-items:center;position:relative;gap:clamp(12px,2vw,42px);padding:52px 0 54px;min-height:590px}
+.copy{position:relative;z-index:2;pointer-events:none}.kicker{display:flex;align-items:center;gap:11px;margin:0 0 31px;font:11px var(--mono);color:var(--green);letter-spacing:.09em;text-transform:uppercase}.kicker:before{content:'>';font-size:15px;font-weight:700}.kicker:after{content:'';display:inline-block;width:6px;height:12px;background:var(--green);animation:blink 1.4s step-end infinite}@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(58px,7.1vw,120px);font-weight:500;line-height:.99;letter-spacing:-.078em;margin:0;max-width:100%;font-feature-settings:'kern';overflow-wrap:normal}.line{display:block;white-space:nowrap}.last{color:var(--green)}.period{display:inline-block;width:.115em;height:.115em;background:currentColor;margin-left:.065em;vertical-align:.025em}.reveal{animation:appear .8s cubic-bezier(.18,.8,.2,1) both}.reveal:nth-child(2){animation-delay:.09s}.reveal:nth-child(3){animation-delay:.18s}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.visual{position:relative;min-width:0;height:clamp(420px,40vw,630px);border:1px solid var(--line);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 45%,#f7f8f2 0%,#eeefe9 77%);touch-action:pan-y}.visual:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#a4afa0 0.65px,transparent 0.65px);background-size:19px 19px;opacity:.22;pointer-events:none;z-index:-1}.visual canvas{display:block;width:100%;height:100%;outline:none}.visual .label{position:absolute;top:20px;left:20px;font:10px var(--mono);letter-spacing:.08em;color:var(--soft);pointer-events:none}.visual .label b{font-weight:500;color:var(--green)}.corner{position:absolute;width:12px;height:12px;border-color:var(--green);border-style:solid;pointer-events:none}.tl{top:0;left:0;border-width:1px 0 0 1px}.tr{top:0;right:0;border-width:1px 1px 0 0}.bl{bottom:0;left:0;border-width:0 0 1px 1px}.br{bottom:0;right:0;border-width:0 1px 1px 0}.visual-bottom{position:absolute;bottom:17px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:10px var(--mono);color:var(--soft)}.view{background:var(--paper);border:1px solid var(--line);padding:8px 10px;cursor:pointer;font:10px var(--mono);transition:color .2s,background .2s,border-color .2s;white-space:nowrap}.view:hover{background:var(--green);color:var(--paper);border-color:var(--green)}
+footer{min-height:79px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font:10px var(--mono);letter-spacing:.04em;color:var(--soft)}footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer .center-note{color:var(--green)}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr;min-height:520px}h1{font-size:clamp(46px,7.2vw,82px)}.visual{height:420px}}
+@media(max-width:700px){header{height:77px}.brand{font-size:23px}.brand svg{width:27px}main{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:37px;padding:55px 0 30px;min-height:0}.kicker{margin-bottom:23px;font-size:10px}h1{font-size:clamp(54px,13.2vw,92px)}.visual{height:clamp(255px,79vw,395px)}.visual .label{top:14px;left:14px}.visual-bottom{bottom:12px;left:14px;right:14px}footer{min-height:62px;font-size:9px}.center-note{display:none}.status{font-size:10px}}
+@media(max-width:350px){h1{font-size:14vw}.status{font-size:9px}.brand{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="page" id="page">
-    <div class="ambient" aria-hidden="true"></div>
-    <header class="header">
-      <a class="brand" href="#home" aria-label="MT Quant home"><span>mt</span><span>quant</span></a>
-      <button class="theme-switch" id="themeSwitch" type="button" title="Switch color theme" aria-label="Switch to light theme" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.1"></circle>
-          <path class="disc-fill" d="M12 3.9a8.1 8.1 0 0 0 0 16.2Z" stroke="none"></path>
-        </svg>
-      </button>
-    </header>
-    <main class="center" id="home">
-      <div class="hero" id="hero">
-        <h1>
-          <span class="line">The <span class="expedition">expedition</span></span>
-          <span class="line">begins soon.</span>
-        </h1>
-      </div>
-    </main>
-    <footer class="footer">© <span id="year">2026</span> MT QUANT</footer>
-  </div>
-  <script>
-    (() => {
-      'use strict';
-      const body = document.body;
-      const page = document.getElementById('page');
-      const hero = document.getElementById('hero');
-      const toggle = document.getElementById('themeSwitch');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.getElementById('year').textContent = new Date().getFullYear();
-      let saved;
-      try { saved = localStorage.getItem('mtq-theme'); } catch (_) {}
-      if (saved === 'light') setTheme('light');
-      function setTheme(theme) {
-        body.dataset.theme = theme;
-        toggle.setAttribute('aria-pressed', String(theme === 'light'));
-        toggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#edece6' : '#171a18');
-        try { localStorage.setItem('mtq-theme', theme); } catch (_) {}
-      }
-      toggle.addEventListener('click', () => setTheme(body.dataset.theme === 'light' ? 'dark' : 'light'));
-      if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-        page.addEventListener('pointermove', event => {
-          const rect = page.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          page.style.setProperty('--pointer-x', `${(x * 100).toFixed(1)}%`);
-          page.style.setProperty('--pointer-y', `${(y * 100).toFixed(1)}%`);
-          hero.style.setProperty('--shift-x', `${((x - .5) * 6).toFixed(1)}px`);
-          hero.style.setProperty('--shift-y', `${((y - .5) * 4).toFixed(1)}px`);
-        }, { passive: true });
-        page.addEventListener('pointerleave', () => {
-          hero.style.setProperty('--shift-x', '0px');
-          hero.style.setProperty('--shift-y', '0px');
-        });
-      }
-    })();
-  </script>
+<div class="shell">
+<header><a href="./" class="brand" aria-label="MT Quant home"><svg viewBox="0 0 32 28" fill="none" aria-hidden="true"><path d="M1 24 12 5l7 12 4-7 8 14" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/><path d="M12 5v19" stroke="#345d40" stroke-width="1.3" stroke-dasharray="2 3"/></svg>mt<span>quant</span></a><div class="status"><i></i> IN DEVELOPMENT</div></header>
+<main>
+<section class="copy" aria-labelledby="headline"><p class="kicker">MTQ / 001</p><h1 id="headline" aria-label="The expedition begins soon."><span class="line reveal" aria-hidden="true">The</span><span class="line reveal" aria-hidden="true">expedition</span><span class="line last reveal" aria-hidden="true">begins soon<span class="period"></span></span></h1></section>
+<section class="visual" id="visual" aria-label="Interactive abstract terrain illustration"><canvas id="terrain" aria-hidden="true"></canvas><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="label"><b>FIG. 01</b> / TERRAIN STUDY</div><div class="visual-bottom"><span id="modeLabel">01 / CONTOUR</span><button type="button" id="view" class="view" aria-label="Switch terrain to point cloud view">[+] change view</button></div></section>
+</main>
+<footer><span>© <span id="year">2026</span> MT QUANT</span><span class="center-note">THE EXPEDITION / 001</span><a href="https://mtquant.in/">MTQUANT.IN</a></footer>
+</div>
+<script>
+(()=>{
+ const canvas=document.getElementById('terrain'),box=document.getElementById('visual'),ctx=canvas.getContext('2d'),button=document.getElementById('view'),label=document.getElementById('modeLabel');
+ document.getElementById('year').textContent=new Date().getFullYear();
+ if(!ctx){button.hidden=true;return;}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let W=0,H=0,dpr=1,mode=0,mx=0,my=0,tx=0,ty=0,frame=0,active=false;
+ const N=45,grid=[];
+ function z(x,y){const p=(a,b,sx,sy,h)=>h*Math.exp(-((x-a)**2/sx+(y-b)**2/sy));const taper=Math.pow(Math.max(0,1-x*x),.48)*Math.pow(Math.max(0,1-y*y),.48);return (p(-.30,-.18,.12,.15,1.27)+p(.27,.13,.12,.22,.83)+p(-.50,.42,.20,.11,.31)+p(.52,-.40,.15,.18,.37)+.075*Math.sin(16*x+5*y)*Math.cos(10*y-2*x)+.041*Math.sin(31*x+17*y))*taper;}
+ for(let j=0;j<N;j++){let row=[];for(let i=0;i<N;i++){const x=-1+2*i/(N-1),y=-1+2*j/(N-1);row.push([x,y,z(x,y)]);}grid.push(row);}
+ function project(p){let [x,y,h]=p;const a=-.55+mx*.16,c=Math.cos(a),s=Math.sin(a),u=x*c-y*s,v=x*s+y*c;const scale=Math.min(W*.34,H*.41);return [W*.50+u*scale+mx*7,H*.60+v*scale*.53-h*scale*.88+my*9];}
+ function path(points,color,width){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+ function render(){ctx.clearRect(0,0,W,H);const green='52,93,64';
+   // Reference plane and axes; the geometry is illustrative, not financial data.
+   for(let i=0;i<=8;i++){let t=-1+i/4;path([[t,-1,0],[t,1,0]],'rgba(70,85,72,.13)',.7);path([[-1,t,0],[1,t,0]],'rgba(70,85,72,.13)',.7)}
+   path([[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0],[-1,-1,0]],'rgba(70,85,72,.30)',.9);
+   if(mode===0){for(let j=0;j<N;j++){let row=grid[j];path(row,`rgba(${green},${j%7===0?.64:.32})`,j%7===0?1.05:.65)}for(let i=0;i<N;i+=2){path(grid.map(row=>row[i]),`rgba(${green},.19)`,.65)}}
+   else{for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=grid[j][i],[x,y]=project(p),r=.65+Math.max(0,p[2])*.65;ctx.fillStyle=`rgba(${green},${.24+Math.max(0,p[2])*.57})`;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}}
+   const peak=grid.flat().reduce((a,b)=>b[2]>a[2]?b:a);const [px,py]=project(peak);ctx.strokeStyle='#345d40';ctx.lineWidth=1;ctx.beginPath();ctx.arc(px,py,5.2,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#345d40';ctx.beginPath();ctx.arc(px,py,2,0,Math.PI*2);ctx.fill();const y=Math.max(45,py-29);ctx.beginPath();ctx.moveTo(px+6,py-3);ctx.lineTo(px+27,y);ctx.lineTo(Math.min(W-25,px+69),y);ctx.stroke();
+   if(W>360){ctx.font='9px ui-monospace, monospace';ctx.fillStyle='#345d40';ctx.fillText('01',Math.min(W-22,px+73),y+3);}
+ }
+ function tick(){frame=0;mx+=(tx-mx)*.10;my+=(ty-my)*.10;render();if(Math.abs(tx-mx)+Math.abs(ty-my)>.001)frame=requestAnimationFrame(tick);}
+ function request(){if(!frame)frame=requestAnimationFrame(tick)}
+ function size(){const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render()}
+ new ResizeObserver(size).observe(box);size();
+ box.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;const r=box.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;request()});box.addEventListener('pointerleave',()=>{tx=0;ty=0;request()});
+ button.addEventListener('click',()=>{mode=1-mode;label.textContent=mode?'02 / POINT CLOUD':'01 / CONTOUR';button.setAttribute('aria-label',mode?'Switch terrain to contour view':'Switch terrain to point cloud view');render()});
+})();
+</script>
 </body>
 </html>
